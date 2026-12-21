@@ -28,7 +28,7 @@ public sealed class TrayApp : ApplicationContext
     {
         _custom = new CustomTimer(_settings);
         _tray.ContextMenuStrip = BuildMenu();
-        _tray.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) TogglePopup(); };
+        _tray.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) TogglePopup(null); };
         _timer.Tick += (_, _) => Update();
         _popup.VisibleChanged += (_, _) => Update();
         _popup.TimerStart += StartTimer;
@@ -38,9 +38,9 @@ public sealed class TrayApp : ApplicationContext
         _alert.Acknowledged += ResetTimer;
         _alert.MovedByUser += p => { (_settings.AlertX, _settings.AlertY) = (p.X, p.Y); _settings.Save(); };
         _hotkey.Pressed += StartTimer;
-        _bar.Clicked += TogglePopup;
+        _bar.Clicked += () => TogglePopup(Screen.FromControl(_bar).DeviceName);
         _bar.RightClicked += () => _tray.ContextMenuStrip!.Show(Cursor.Position);
-        _bar.MovedByUser += x => { _settings.TaskbarOffset = x; _settings.Save(); };
+        _bar.MovedByUser += (x, screen) => { (_settings.TaskbarOffset, _settings.TaskbarScreen) = (x, screen); _settings.Save(); };
         SystemEvents.DisplaySettingsChanged += OnDisplay;
         SystemEvents.PowerModeChanged += OnPower;
         SystemEvents.TimeChanged += OnTime;
@@ -113,7 +113,7 @@ public sealed class TrayApp : ApplicationContext
         IconRenderer.Release(old);
         _tray.Text = tip;
         if (_settings.ShowTaskbarWidget)
-            _bar.SetContent(new TaskbarModel(spawns.FirstOrDefault(), spawns.ElementAtOrDefault(1), _custom.View, now), _settings.TaskbarOffset);
+            _bar.SetContent(new TaskbarModel(spawns.FirstOrDefault(), spawns.ElementAtOrDefault(1), _custom.View, now), _settings.TaskbarOffset, _settings.TaskbarScreen);
         else _bar.Off();
 
         if (_popup.Visible)
@@ -207,11 +207,12 @@ public sealed class TrayApp : ApplicationContext
     private PopupModel Model(IReadOnlyList<BossSpawn> spawns, DateTimeOffset now) => new(spawns,
         _schedule == null ? [] : NextBossCalculator.ActiveEvents(_schedule, now), _schedule?.Updated, _custom.View, now);
 
-    private void TogglePopup()
+    private void TogglePopup(string? screen)
     {
         if (_popup.Visible) { _popup.Hide(); return; }
         if ((DateTime.UtcNow - _popup.LastHidden).TotalMilliseconds < 300) return; // the click just closed it via Deactivate
         var now = DateTimeOffset.Now;
+        _popup.ScreenName = screen;
         _popup.SetContent(Model(Spawns(now, 8), now));
         _popup.ShowNearTray();
     }
@@ -219,7 +220,7 @@ public sealed class TrayApp : ApplicationContext
     private ContextMenuStrip BuildMenu()
     {
         var m = new ContextMenuStrip();
-        m.Items.Add("Show upcoming bosses", null, (_, _) => TogglePopup());
+        m.Items.Add("Show upcoming bosses", null, (_, _) => TogglePopup(null));
         m.Items.Add("Start custom timer", null, (_, _) => StartTimer());
         m.Items.Add("Custom timer settings…", null, (_, _) => EditTimer());
         m.Items.Add(new ToolStripSeparator());
@@ -250,13 +251,30 @@ public sealed class TrayApp : ApplicationContext
         miBar.Click += (_, _) => { _settings.ShowTaskbarWidget = miBar.Checked; _settings.Save(); Update(); };
         var miBarReset = new ToolStripMenuItem("Reset taskbar position");
         miBarReset.Click += (_, _) => { _settings.TaskbarOffset = null; _settings.Save(); Update(); };
-        m.Items.AddRange([miBar, miBarReset, _miEvents, _miAuto]);
+        var miScreen = new ToolStripMenuItem("Taskbar screen");
+        m.Opening += (_, _) => FillScreens(miScreen); // screens can come and go
+        m.Items.AddRange([miBar, miScreen, miBarReset, _miEvents, _miAuto]);
         m.Items.Add("Reload schedule", null, (_, _) => { LoadSchedule(); Update(); });
         m.Items.Add("Open schedule folder", null, (_, _) =>
             System.Diagnostics.Process.Start("explorer.exe", "\"" + AppContext.BaseDirectory + "\""));
         m.Items.Add(new ToolStripSeparator());
         m.Items.Add("Exit", null, (_, _) => ExitThread());
         return m;
+    }
+
+    private void FillScreens(ToolStripMenuItem menu)
+    {
+        while (menu.DropDownItems.Count > 0) menu.DropDownItems[0].Dispose();
+        var screens = Screen.AllScreens.OrderBy(s => s.Bounds.X).ThenBy(s => s.Bounds.Y).ToArray();
+        menu.Visible = screens.Length > 1;
+        string current = TaskbarWidget.ScreenOrPrimary(_settings.TaskbarScreen).DeviceName;
+        for (int i = 0; i < screens.Length; i++)
+        {
+            string name = screens[i].DeviceName;
+            var mi = new ToolStripMenuItem($"Screen {i + 1} (from left){(screens[i].Primary ? ", main" : "")}") { Checked = name == current };
+            mi.Click += (_, _) => { _settings.TaskbarScreen = name; _settings.Save(); Update(); };
+            menu.DropDownItems.Add(mi);
+        }
     }
 
     private void TestAnnouncement()

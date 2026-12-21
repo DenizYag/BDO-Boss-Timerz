@@ -34,6 +34,8 @@ public sealed class Settings
     public bool ShowTaskbarWidget { get; set; } = true;
     /// <summary>Distance of the taskbar display from the right edge of the taskbar chosen by the user (pixels); null = next to the notification area.</summary>
     public int? TaskbarOffset { get; set; }
+    /// <summary>Device name of the screen whose taskbar carries the display (e.g. \\.\DISPLAY2); null or not connected = main screen.</summary>
+    public string? TaskbarScreen { get; set; }
 
     /// <summary>All active lead times including 0 (= spawn announcement), for <see cref="ReminderPlanner"/>.</summary>
     public IReadOnlyCollection<int> ActiveReminderMinutes() =>

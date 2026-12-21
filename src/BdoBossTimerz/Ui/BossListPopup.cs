@@ -75,7 +75,7 @@ public sealed class BossListPopup : Form
     {
         _model = m;
         var old = _items;
-        int max = MaxHeight ?? Screen.PrimaryScreen!.WorkingArea.Height - 2 * S(8);
+        int max = MaxHeight ?? WorkArea.Height - 2 * S(8);
         int height, rows = m.Spawns.Count;
         do { (_items, height) = Build(m, rows); } while (height > max && --rows > 0);
 
@@ -99,6 +99,11 @@ public sealed class BossListPopup : Form
         if (Visible) SetHover(HitTest(PointToClient(Cursor.Position)));
     }
 
+    /// <summary>Screen the window opens on; null = main screen.</summary>
+    internal string? ScreenName;
+
+    private Rectangle WorkArea => TaskbarWidget.ScreenOrPrimary(ScreenName).WorkingArea;
+
     public void ShowNearTray()
     {
         Place();
@@ -108,7 +113,7 @@ public sealed class BossListPopup : Form
 
     private void Place()
     {
-        var wa = Screen.PrimaryScreen!.WorkingArea;
+        var wa = WorkArea;
         Location = new Point(Math.Max(wa.Left, wa.Right - Width - S(8)), Math.Max(wa.Top, wa.Bottom - Height - S(8)));
     }
 

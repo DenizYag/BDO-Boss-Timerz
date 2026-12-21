@@ -13,7 +13,7 @@ A small Windows tray app that shows the next Black Desert Online world boss on t
 ## Features
 
 - **Tray icon** with the minutes until the next boss. It turns magenta at 15 minutes and red at 5 minutes.
-- **Taskbar display** next to the clock with the next boss and your custom timer. You can drag it sideways.
+- **Taskbar display** next to the clock with the next boss and your custom timer. You can drag it sideways or onto the taskbar of another screen.
 - **Boss list** with upcoming spawns for today and tomorrow, plus active event bosses.
 - **Voice announcements** 15, 10 or 5 minutes before a spawn and 5 seconds before the boss appears.
 - **Custom timer** started with a global hotkey (Page Up by default). When it ends, an alert stays on top of the game until you dismiss it, and you can restart the timer from there.

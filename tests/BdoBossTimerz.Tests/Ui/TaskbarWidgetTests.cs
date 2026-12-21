@@ -72,6 +72,20 @@ public class TaskbarWidgetTests
     }
 
     [Fact]
+    public void Layout_SecondScreen_StaysOnItsTaskbar()
+    {
+        var second = new Rectangle(1920, 1040, 1920, 40);
+        Assert.Equal(3840 - 131 - 250, TaskbarWidget.Layout(second, 3714, new Size(250, 34), 131, 12).X);
+        Assert.Equal(1920, TaskbarWidget.Layout(second, 3714, new Size(250, 34), 5000, 12).X);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("missing")]
+    public void UnknownScreen_FallsBackToMainScreen(string? name) =>
+        Assert.True(TaskbarWidget.ScreenOrPrimary(name).Primary);
+
+    [Fact]
     public void CoversScreen_OnlyForFullscreen()
     {
         var screen = new Rectangle(0, 0, 1920, 1080);
