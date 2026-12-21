@@ -1,0 +1,523 @@
+{
+  "region": "EU",
+  "timeZone": "Europe/Berlin",
+  "updated": "2026-12-17",
+  "source": "https://www.naeu.playblackdesert.com/en-US/Wiki?wikiNo=83 | https://www.blackdesertfoundry.com/world-bosses-loml-guide/",
+  "bosses": [
+    {
+      "id": "bulgasal",
+      "name": "Bulgasal"
+    },
+    {
+      "id": "garmoth",
+      "name": "Garmoth"
+    },
+    {
+      "id": "golden_pig_king",
+      "name": "Golden Pig King"
+    },
+    {
+      "id": "karanda",
+      "name": "Karanda"
+    },
+    {
+      "id": "kutum",
+      "name": "Kutum"
+    },
+    {
+      "id": "kzarka",
+      "name": "Kzarka"
+    },
+    {
+      "id": "muraka",
+      "name": "Muraka"
+    },
+    {
+      "id": "nouver",
+      "name": "Nouver"
+    },
+    {
+      "id": "offin",
+      "name": "Offin"
+    },
+    {
+      "id": "quint",
+      "name": "Quint"
+    },
+    {
+      "id": "rawr_rawr",
+      "name": "Rawr-Rawr"
+    },
+    {
+      "id": "sangoon",
+      "name": "Sangoon"
+    },
+    {
+      "id": "uturi",
+      "name": "Uturi"
+    },
+    {
+      "id": "vell",
+      "name": "Vell"
+    },
+    {
+      "id": "holiday_gift_box",
+      "name": "Holiday Gift Box"
+    }
+  ],
+  "slots": [
+    {
+      "day": "Monday",
+      "time": "00:15",
+      "bosses": [
+        "kutum",
+        "uturi"
+      ]
+    },
+    {
+      "day": "Monday",
+      "time": "02:00",
+      "bosses": [
+        "karanda",
+        "sangoon"
+      ]
+    },
+    {
+      "day": "Monday",
+      "time": "12:00",
+      "bosses": [
+        "nouver",
+        "sangoon"
+      ]
+    },
+    {
+      "day": "Monday",
+      "time": "14:00",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Monday",
+      "time": "16:00",
+      "bosses": [
+        "kutum",
+        "uturi"
+      ]
+    },
+    {
+      "day": "Monday",
+      "time": "18:00",
+      "bosses": [
+        "rawr_rawr"
+      ]
+    },
+    {
+      "day": "Monday",
+      "time": "19:00",
+      "bosses": [
+        "golden_pig_king",
+        "nouver"
+      ]
+    },
+    {
+      "day": "Monday",
+      "time": "22:15",
+      "bosses": [
+        "bulgasal",
+        "kzarka"
+      ]
+    },
+    {
+      "day": "Monday",
+      "time": "23:15",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "time": "00:15",
+      "bosses": [
+        "karanda",
+        "sangoon"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "time": "12:00",
+      "bosses": [
+        "bulgasal",
+        "kutum"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "time": "14:00",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "time": "16:00",
+      "bosses": [
+        "golden_pig_king",
+        "nouver"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "time": "18:00",
+      "bosses": [
+        "rawr_rawr"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "time": "19:00",
+      "bosses": [
+        "kzarka",
+        "uturi"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "time": "22:15",
+      "bosses": [
+        "muraka",
+        "quint"
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "time": "23:15",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "time": "00:15",
+      "bosses": [
+        "golden_pig_king",
+        "kzarka"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "time": "12:00",
+      "bosses": [
+        "karanda",
+        "sangoon"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "time": "14:00",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "time": "16:00",
+      "bosses": [
+        "bulgasal",
+        "offin"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "time": "18:00",
+      "bosses": [
+        "rawr_rawr"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "time": "19:00",
+      "bosses": [
+        "vell"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "time": "22:15",
+      "bosses": [
+        "nouver",
+        "uturi"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "time": "23:15",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "time": "00:15",
+      "bosses": [
+        "nouver",
+        "uturi"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "time": "02:00",
+      "bosses": [
+        "golden_pig_king",
+        "kzarka"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "time": "14:00",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "time": "16:00",
+      "bosses": [
+        "karanda",
+        "sangoon"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "time": "18:00",
+      "bosses": [
+        "rawr_rawr"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "time": "19:00",
+      "bosses": [
+        "bulgasal",
+        "kutum"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "time": "22:15",
+      "bosses": [
+        "muraka",
+        "quint"
+      ]
+    },
+    {
+      "day": "Thursday",
+      "time": "23:15",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Friday",
+      "time": "00:15",
+      "bosses": [
+        "golden_pig_king",
+        "karanda"
+      ]
+    },
+    {
+      "day": "Friday",
+      "time": "02:00",
+      "bosses": [
+        "bulgasal",
+        "nouver"
+      ]
+    },
+    {
+      "day": "Friday",
+      "time": "12:00",
+      "bosses": [
+        "kutum",
+        "uturi"
+      ]
+    },
+    {
+      "day": "Friday",
+      "time": "14:00",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Friday",
+      "time": "16:00",
+      "bosses": [
+        "bulgasal",
+        "kzarka"
+      ]
+    },
+    {
+      "day": "Friday",
+      "time": "18:00",
+      "bosses": [
+        "rawr_rawr"
+      ]
+    },
+    {
+      "day": "Friday",
+      "time": "19:00",
+      "bosses": [
+        "offin",
+        "sangoon"
+      ]
+    },
+    {
+      "day": "Friday",
+      "time": "22:15",
+      "bosses": [
+        "golden_pig_king",
+        "kutum"
+      ]
+    },
+    {
+      "day": "Friday",
+      "time": "23:15",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Saturday",
+      "time": "00:15",
+      "bosses": [
+        "bulgasal",
+        "kzarka"
+      ]
+    },
+    {
+      "day": "Saturday",
+      "time": "02:00",
+      "bosses": [
+        "offin",
+        "uturi"
+      ]
+    },
+    {
+      "day": "Saturday",
+      "time": "12:00",
+      "bosses": [
+        "golden_pig_king",
+        "nouver"
+      ]
+    },
+    {
+      "day": "Saturday",
+      "time": "14:00",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Saturday",
+      "time": "18:00",
+      "bosses": [
+        "rawr_rawr"
+      ]
+    },
+    {
+      "day": "Saturday",
+      "time": "19:00",
+      "bosses": [
+        "karanda",
+        "sangoon"
+      ]
+    },
+    {
+      "day": "Sunday",
+      "time": "00:15",
+      "bosses": [
+        "bulgasal",
+        "nouver"
+      ]
+    },
+    {
+      "day": "Sunday",
+      "time": "02:00",
+      "bosses": [
+        "golden_pig_king",
+        "kutum"
+      ]
+    },
+    {
+      "day": "Sunday",
+      "time": "12:00",
+      "bosses": [
+        "kzarka",
+        "uturi"
+      ]
+    },
+    {
+      "day": "Sunday",
+      "time": "14:00",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Sunday",
+      "time": "16:00",
+      "bosses": [
+        "vell"
+      ]
+    },
+    {
+      "day": "Sunday",
+      "time": "18:00",
+      "bosses": [
+        "rawr_rawr"
+      ]
+    },
+    {
+      "day": "Sunday",
+      "time": "19:15",
+      "bosses": [
+        "garmoth"
+      ]
+    },
+    {
+      "day": "Sunday",
+      "time": "22:15",
+      "bosses": [
+        "karanda",
+        "sangoon"
+      ]
+    },
+    {
+      "day": "Sunday",
+      "time": "23:15",
+      "bosses": [
+        "garmoth"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "holiday2026",
+      "name": "Holiday Gift Box (Coastal Cave, Velia)",
+      "validFrom": "2026-12-17",
+      "validTo": "2027-01-07",
+      "bosses": [
+        "holiday_gift_box"
+      ],
+      "days": [
+        "Daily"
+      ],
+      "times": [
+        "08:30",
+        "17:30",
+        "22:30"
+      ],
+      "note": "Times in CET as reported by players on 2026-12-17; end date estimated"
+    }
+  ]
+}

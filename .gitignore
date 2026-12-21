@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+.vs/
+*.user
+docs/intern/
+.claude/worktrees/
+src/BdoBossTimerz/Portraits/
+CLAUDE.md
+__pycache__/
