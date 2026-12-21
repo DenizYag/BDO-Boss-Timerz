@@ -24,7 +24,11 @@ A small Windows tray app that shows the next Black Desert Online world boss on t
 - Windows 10 or 11, 64-bit
 - [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 
-## Build and run
+## Download
+
+Get the latest `BdoBossTimerz-win-x64.zip` from [Releases](https://github.com/DenizYag/BDO-Boss-Timerz/releases), extract it to a folder of your choice and start `BdoBossTimerz.exe`. The .NET 10 Desktop Runtime must be installed.
+
+## Build from source
 
 ```
 git clone https://github.com/DenizYag/BDO-Boss-Timerz.git
@@ -75,6 +79,10 @@ Settings are stored in `%APPDATA%\BDO-Boss Timerz\settings.json`.
 dotnet build
 dotnet test tests/BdoBossTimerz.Tests
 ```
+
+## License
+
+[MIT](LICENSE). The voice clips were generated with ElevenLabs. Boss names and Black Desert belong to Pearl Abyss.
 
 ## Disclaimer
 
