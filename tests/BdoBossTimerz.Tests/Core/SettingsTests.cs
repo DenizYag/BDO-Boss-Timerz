@@ -90,4 +90,13 @@ public sealed class SettingsTests : IDisposable
         s.AnnounceSpawn = false;
         Assert.Equal([15], s.ActiveReminderMinutes());
     }
+
+    [Fact]
+    public void Save_ReplacesExistingFile_LeavesNoTempFile()
+    {
+        new Settings { TimerMinutes = 10 }.Save(FilePath);
+        new Settings { TimerMinutes = 20 }.Save(FilePath);
+        Assert.Equal(20, Settings.Load(FilePath).TimerMinutes);
+        Assert.False(File.Exists(FilePath + ".tmp"));
+    }
 }

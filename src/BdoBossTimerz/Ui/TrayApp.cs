@@ -18,6 +18,7 @@ public sealed class TrayApp : ApplicationContext
     private Schedule? _schedule;
     private string? _error;
     private Icon? _icon;
+    private string? _iconText;
     private DateTimeOffset _lastCheck = DateTimeOffset.Now;
     private readonly Speaker _speaker = new();
     private ToolStripMenuItem _miSpeak = null!, _miEvents = null!, _miAuto = null!;
@@ -84,7 +85,8 @@ public sealed class TrayApp : ApplicationContext
     {
         if (_exiting) return; // Dispose still raises VisibleChanged
         var now = DateTimeOffset.Now;
-        var spawns = Spawns(now, 8);
+        var upcoming = Spawns(now, 20);
+        var spawns = upcoming.Take(8).ToList();
         string text, tip;
         if (spawns.Count == 0)
         {
@@ -97,7 +99,6 @@ public sealed class TrayApp : ApplicationContext
             text = IconText.ForRemaining(next.At - now);
             tip = IconText.Tooltip(next, now);
         }
-        var upcoming = Spawns(now, 20);
         // Large gap (sleep, tick before the resume event): do not catch up.
         if (now - _lastCheck > TimeSpan.FromMinutes(2)) _lastCheck = now;
         var due = ReminderPlanner.Due(upcoming, _settings.ActiveReminderMinutes(), _lastCheck, now);
@@ -107,10 +108,13 @@ public sealed class TrayApp : ApplicationContext
         if (due.Count > 0 || timerDone) Announce(due, timerDone);
         if (_custom.View is { State: TimerState.Running, EndsAt: { } ends } t)
             tip = IconText.Shorten($"{tip}\n{t.Name}: done at {ends.ToLocalTime():HH:mm}", 127);
-        var old = _icon;
-        _icon = IconRenderer.Render(text);
-        _tray.Icon = _icon;
-        IconRenderer.Release(old);
+        if (text != _iconText)
+        {
+            var old = _icon;
+            _tray.Icon = _icon = IconRenderer.Render(text);
+            _iconText = text;
+            IconRenderer.Release(old);
+        }
         _tray.Text = tip;
         if (_settings.ShowTaskbarWidget)
             _bar.SetContent(new TaskbarModel(spawns.FirstOrDefault(), spawns.ElementAtOrDefault(1), _custom.View, now), _settings.TaskbarOffset, _settings.TaskbarScreen);
@@ -121,7 +125,7 @@ public sealed class TrayApp : ApplicationContext
             _popup.SetContent(Model(spawns, now));
             _timer.Interval = 1000;
         }
-        else _timer.Interval = NextTickMs(now, Earliest(_custom.NextDue, ReminderPlanner.NextReminderTime(upcoming, _settings.ActiveReminderMinutes(), now)));
+        else _timer.Interval = NextTickMs(now, Earliest(_custom.NextChange(now), ReminderPlanner.NextReminderTime(upcoming, _settings.ActiveReminderMinutes(), now)));
         _timer.Start();
     }
 
@@ -286,7 +290,7 @@ public sealed class TrayApp : ApplicationContext
     }
 
     private void OnPower(object? s, PowerModeChangedEventArgs e) { if (e.Mode == PowerModes.Resume) { _lastCheck = DateTimeOffset.Now; Update(); } }
-    private void OnDisplay(object? s, EventArgs e) => Update();
+    private void OnDisplay(object? s, EventArgs e) { _iconText = null; Update(); } // the icon size may have changed
     private void OnTime(object? s, EventArgs e) { _lastCheck = DateTimeOffset.Now; Update(); }
 
     protected override void ExitThreadCore()

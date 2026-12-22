@@ -15,6 +15,12 @@ public sealed class CustomTimer(Settings settings)
         settings.TimerEndsAt, settings.TimerFinishedAt, settings.TimerHotkey);
     /// <summary>End time while running (for the tray tick).</summary>
     public DateTimeOffset? NextDue => State == TimerState.Running ? settings.TimerEndsAt : null;
+    /// <summary>Next moment the remaining whole minutes change, at the latest the end time; null when not running.</summary>
+    public DateTimeOffset? NextChange(DateTimeOffset now)
+    {
+        if (NextDue is not { } end) return null;
+        return end.AddMinutes(-Math.Max(0, Math.Ceiling((end - now).TotalMinutes) - 1));
+    }
     /// <summary>Starts from Idle or Finished (= repeat). If already running: false, nothing changes.</summary>
     public bool Start(DateTimeOffset now)
     {

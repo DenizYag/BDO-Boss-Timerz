@@ -194,4 +194,20 @@ public sealed class CustomTimerTests : IDisposable
         t.Start(now.AddMinutes(101));
         Assert.Equal(TimeSpan.FromMinutes(30), t.View.Duration);
     }
+
+    [Theory]
+    [InlineData(183, 3)]   // 3:03 left → next change when 3 whole minutes are left
+    [InlineData(180, 2)]
+    [InlineData(61, 1)]
+    [InlineData(60, 0)]
+    [InlineData(5, 0)]
+    public void NextChange_FollowsTheTimerNotTheClock(int secondsLeft, int minutesLeftThen)
+    {
+        var end = new DateTimeOffset(2026, 12, 22, 14, 47, 3, TimeSpan.FromHours(1));
+        var c = new CustomTimer(new Settings { TimerEndsAt = end });
+        Assert.Equal(end.AddMinutes(-minutesLeftThen), c.NextChange(end.AddSeconds(-secondsLeft)));
+    }
+
+    [Fact]
+    public void NextChange_NotRunning_Null() => Assert.Null(new CustomTimer(new Settings()).NextChange(DateTimeOffset.Now));
 }
